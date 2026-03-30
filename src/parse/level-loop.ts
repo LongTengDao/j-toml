@@ -295,7 +295,7 @@ export default () :Table => {
 				let rest :string | S = assign(forComment);
 				typeof rest==='string' || ( rest = x<string>(rest) );
 				if ( rest ) {
-					rest[0]==='#' || iterator.throws(SyntaxError(`Unexpect charachtor after key/value pair` + iterator.where(' at ')));
+					rest[0]==='#' || iterator.throws(SyntaxError(`Unexpected character after key/value pair` + iterator.where(' at ')));
 					if ( options.preserveComment ) { forComment.table[commentFor(forComment.finalKey)] = rest.slice(1); }
 				}
 			}
