@@ -198,10 +198,9 @@ const equalInlineTable = function * (this :void, table :Table, finalKey :string,
 				const rest :string | S = assign(ForComment(inlineTable, lineRest));
 				lineRest = ( typeof rest==='string' ? rest : yield rest ) || iterator.throws(SyntaxError(`Inline Table is intended to appear on a single line` + iterator.where(', which broken at ')));
 				if ( lineRest[0]==='}' ) { break; }
-				if ( lineRest[0]===',' ) {
-					lineRest = lineRest.replace(regexps.SYM_WHITESPACE, '') || iterator.throws(SyntaxError(`Inline Table is intended to appear on a single line` + iterator.where(', which broken at ')));
-					lineRest[0]==='}' && iterator.throws(SyntaxError(`The last property of an Inline Table can not have a trailing comma` + iterator.where(', which was found at ')));
-				}
+				lineRest[0]===',' || iterator.throws(SyntaxError(`Inline Table key/value pairs must be separated by a comma` + iterator.where(', which was needed at ')));
+				lineRest = lineRest.replace(regexps.SYM_WHITESPACE, '') || iterator.throws(SyntaxError(`Inline Table is intended to appear on a single line` + iterator.where(', which broken at ')));
+				lineRest[0]==='}' && iterator.throws(SyntaxError(`The last property of an Inline Table can not have a trailing comma` + iterator.where(', which was found at ')));
 			}
 		}
 	}

@@ -25,6 +25,8 @@
 		[ 'leap100', `a=0100-02-29` ],
 		[ 'leap3200', `a=3200-02-29` ],
 		[ 'leap60', `a=1970-01-01 00:00:60Z` ],
+		[ 'inline-table no-comma', `t = {x = 3 y = 4}` ],
+		[ 'inline-table no-comma 2', `arrr = { comma-missing = true valid-toml = false }` ],
 		[ '' ],
 	]) ) {
 		try { TOML.parse(source, 1.0, '\n'); }
